@@ -1607,3 +1607,20 @@ a.range-label:hover { text-decoration: underline; }
     .settings-card { padding: 1.1rem; }
     .settings-card .field-row { flex-direction: column; gap: 0; }
 }
+
+/* ---------- Panel · Transacciones (Unidad 4) ---------- */
+.tx-actions { justify-content: flex-end; margin-bottom: 1rem; }
+.tx-help { max-width: 70ch; margin: -.35rem 0 1rem; font-size: .9rem; }
+.tx-form { border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem .25rem; margin-bottom: 1rem; background: #fff; }
+.tx-form textarea.input { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9rem; }
+.tx-form input[name="edges"], .tx-form input[name="version"] { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.tx-result { border: 1px solid var(--line); border-left: 4px solid var(--ink); border-radius: var(--radius); padding: 1rem 1.1rem; margin-bottom: 1rem; display: grid; gap: .75rem; }
+.tx-result-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; }
+.tx-badges { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tx-result-body { display: grid; gap: .75rem; }
+.tx-result-body .kv span:last-child { word-break: normal; }
+.tx-result-body .badge { white-space: normal; text-align: left; }
+@media (max-width: 720px) {
+    .tx .field-row { flex-direction: column; gap: 0; }
+    .tx-actions { justify-content: flex-start; }
+}

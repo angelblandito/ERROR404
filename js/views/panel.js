@@ -1,7 +1,8 @@
-/* Panel de sucursales: inventario por nodo, pedidos por fragmento y estado
-   de la base de datos distribuida. */
+/* Panel de sucursales: inventario por nodo, pedidos por fragmento, estado
+   de la base de datos distribuida y transacciones (js/views/transactions.js). */
 import { api } from '../api.js';
 import { $, $$, clone, field, fill, show, slot, badge, money, message, formatDate, setTitle, toast } from '../ui.js';
+import { renderTransactions } from './transactions.js';
 
 const NODES = {
     tijuana: { label: 'Tijuana', idStore: 1 },
@@ -33,7 +34,8 @@ const REPLICATION_STATE = {
 const SECTIONS = {
     inventario: ['Inventario por sucursal', 'Cada pestaña lee el fragmento horizontal del nodo correspondiente.', 'tpl-panel-inventory'],
     pedidos: ['Pedidos por nodo', 'Reconstruidos con la unión de los fragmentos de cada nodo.', 'tpl-panel-orders'],
-    distribuida: ['Base de datos distribuida', 'Nodos, fragmentación, replicación y espejo en la nube.', 'tpl-panel-distributed']
+    distribuida: ['Base de datos distribuida', 'Nodos, fragmentación, replicación y espejo en la nube.', 'tpl-panel-distributed'],
+    transacciones: ['Transacciones', 'Unidad 4: 2PC con fallas y recuperación, control optimista, serialización, estampas de tiempo, grafo de espera y quórum.', 'tpl-panel-transactions']
 };
 
 const panelState = { inventoryNode: 'all' };
@@ -472,6 +474,8 @@ export function renderPanel(page, section) {
     } else if (current === 'pedidos') {
         content.addEventListener('change', function () { loadOrders(content); });
         loadOrders(content);
+    } else if (current === 'transacciones') {
+        renderTransactions(content);
     } else {
         const syncButton = show($('[data-action="sync"]', panel), true);
         syncButton.addEventListener('click', async function () {

@@ -2125,6 +2125,7 @@
                 <a href="#/panel/inventario" data-section="inventario">Inventario por sucursal</a>
                 <a href="#/panel/pedidos" data-section="pedidos">Pedidos por nodo</a>
                 <a href="#/panel/distribuida" data-section="distribuida">Base de datos distribuida</a>
+                <a href="#/panel/transacciones" data-section="transacciones">Transacciones</a>
             </nav>
             <div data-slot="content"></div>
         </div>
@@ -2249,6 +2250,127 @@
                 </table>
             </div>
         </div>
+    </template>
+
+    <template id="tpl-panel-transactions">
+        <div class="tx">
+            <div class="panel-actions tx-actions">
+                <button class="btn btn-ghost btn-sm" type="button" data-action="refresh">Actualizar</button>
+                <button class="btn btn-dark btn-sm" type="button" data-action="checkpoint">Punto de verificación global</button>
+            </div>
+            <div class="node-grid" data-slot="status"></div>
+
+            <h2 class="section-title">Traspaso con confirmación en dos fases <span class="muted small">2PC · 4.3.2</span></h2>
+            <p class="muted tx-help">El coordinador (JAM_db) pregunta a la central, al origen y al destino si pueden hacer el traspaso. Cada nodo anota READY en su bitácora y vota; solo si los tres votan VOTE-COMMIT se confirma en todos. Elige una falla para ver cómo se recupera el protocolo.</p>
+            <form class="tx-form" data-form="tpc">
+                <div class="field-row">
+                    <label class="field"><span>Talla y color (id_variant)</span><input class="input" type="number" name="id_variant" value="1" min="1" required></label>
+                    <label class="field"><span>Desde</span>
+                        <select class="input" name="from_store">
+                            <option value="1" selected>Tijuana</option>
+                            <option value="2">CDMX</option>
+                            <option value="4">En línea</option>
+                        </select>
+                    </label>
+                    <label class="field"><span>Hacia</span>
+                        <select class="input" name="to_store">
+                            <option value="1">Tijuana</option>
+                            <option value="2" selected>CDMX</option>
+                            <option value="4">En línea</option>
+                        </select>
+                    </label>
+                    <label class="field"><span>Cantidad</span><input class="input" type="number" name="quantity" value="1" min="1" max="10000" required></label>
+                </div>
+                <label class="field"><span>Falla a simular</span>
+                    <select class="input" name="failure">
+                        <option value="">Sin falla</option>
+                        <option value="participante_sin_respuesta">Un nodo no responde antes de votar</option>
+                        <option value="participante_vota_abort">Un nodo vota VOTE-ABORT</option>
+                        <option value="participante_en_ready">Un nodo cae después de votar (queda en READY)</option>
+                        <option value="coordinador_antes_de_decidir">El coordinador cae antes de decidir</option>
+                        <option value="coordinador_tras_commit">El coordinador cae después de escribir COMMIT</option>
+                    </select>
+                </label>
+                <div class="toolbar">
+                    <button class="btn btn-dark" type="submit">Ejecutar 2PC</button>
+                    <button class="btn btn-ghost" type="button" data-action="stock">Ver existencias</button>
+                </div>
+            </form>
+            <div class="sources" data-slot="stock"></div>
+            <div data-slot="tpcResult"></div>
+
+            <h2 class="section-title">Preparadas sin terminar <span class="muted small">equivale a XA RECOVER</span></h2>
+            <p class="muted tx-help">Lo que cada nodo dejó en READY sin recibir la decisión. "Recuperar" hace lo que el coordinador al reiniciar: si no había decisión aborta (aborto presunto); si era COMMIT, lo reenvía.</p>
+            <div class="toolbar">
+                <button class="btn btn-ghost btn-sm" type="button" data-action="pending">Actualizar lista</button>
+                <button class="btn btn-dark btn-sm" type="button" data-action="recover">Recuperar</button>
+            </div>
+            <div data-slot="pending"></div>
+            <div data-slot="recoverResult"></div>
+
+            <h2 class="section-title">Control optimista <span class="muted small">4.2.3</span></h2>
+            <p class="muted tx-help">Se lee el dato con su versión sin bloquear a nadie; al guardar se valida que la versión siga igual. Si otra transacción lo cambió en medio, se aborta y hay que volver a leer.</p>
+            <form class="tx-form" data-form="occ">
+                <div class="field-row">
+                    <label class="field"><span>Sucursal</span>
+                        <select class="input" name="id_store">
+                            <option value="1" selected>Tijuana</option>
+                            <option value="2">CDMX</option>
+                            <option value="4">En línea</option>
+                        </select>
+                    </label>
+                    <label class="field"><span>Talla y color (id_variant)</span><input class="input" type="number" name="id_variant" value="1" min="1"></label>
+                    <label class="field"><span>Existencias nuevas</span><input class="input" type="number" name="stock" min="0" max="100000"></label>
+                    <label class="field"><span>Versión leída</span><input class="input" type="text" name="version" readonly placeholder="Primero lee"></label>
+                </div>
+                <div class="toolbar">
+                    <button class="btn btn-ghost" type="button" data-action="occ-read">Leer</button>
+                    <button class="btn btn-dark" type="button" data-action="occ-save">Validar y guardar</button>
+                    <button class="btn btn-ghost" type="button" data-action="occ-demo">Simular conflicto</button>
+                </div>
+            </form>
+            <div data-slot="occ"></div>
+
+            <h2 class="section-title">Probador de historias <span class="muted small">serialización 4.1.3 · estampas 4.2.3</span></h2>
+            <p class="muted tx-help">Escribe operaciones R&lt;n&gt;(dato) y W&lt;n&gt;(dato) separadas por espacios. El dato puede llevar el nodo, por ejemplo tijuana.saldo.</p>
+            <form class="tx-form" data-form="history">
+                <label class="field"><span>Historia</span><textarea class="input" name="history" rows="2" spellcheck="false"></textarea></label>
+                <div class="toolbar">
+                    <button class="btn btn-ghost btn-sm" type="button" data-action="example" data-example="pdf">Caso de la unidad</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-action="example" data-example="serial">Orden serial</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-action="example" data-example="thomas">Regla de Thomas</button>
+                </div>
+                <label class="check"><input type="checkbox" name="thomas" checked> Aplicar la regla de escritura de Thomas</label>
+                <div class="toolbar">
+                    <button class="btn btn-dark" type="button" data-action="serial">Probar serialización</button>
+                    <button class="btn btn-dark" type="button" data-action="stamps">Simular estampas de tiempo</button>
+                </div>
+            </form>
+            <div data-slot="history"></div>
+
+            <h2 class="section-title">Grafo de espera global <span class="muted small">4.2.4</span></h2>
+            <p class="muted tx-help">Junta las esperas reales de este servidor con las que reportan otros nodos. Un ciclo que cruza servidores solo se ve en el grafo global.</p>
+            <form class="tx-form" data-form="waitfor">
+                <label class="field"><span>Arcos de otros nodos (opcional)</span><input class="input" type="text" name="edges" value="T1>T2, T2>T1" spellcheck="false"></label>
+                <div class="toolbar"><button class="btn btn-dark" type="button" data-action="waitfor">Buscar ciclos</button></div>
+            </form>
+            <div data-slot="waitfor"></div>
+
+            <h2 class="section-title">Bitácora de transacciones</h2>
+            <div data-slot="log"></div>
+        </div>
+    </template>
+
+    <template id="tpl-tx-table">
+        <div class="table-wrap"><table class="table"><thead><tr data-slot="head"></tr></thead><tbody data-slot="body"></tbody></table></div>
+    </template>
+
+    <template id="tpl-tx-result">
+        <section class="tx-result">
+            <div class="tx-result-head"><strong data-field="title"></strong><span class="tx-badges" data-slot="badges"></span></div>
+            <p class="muted small" data-field="text"></p>
+            <div class="tx-result-body" data-slot="body"></div>
+        </section>
     </template>
 
     <template id="tpl-node-card">
