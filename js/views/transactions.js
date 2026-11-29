@@ -14,10 +14,10 @@ const TX_STATE = {
 };
 
 const TX_TYPE = {
-    traspaso: 'Traspaso',
+    traspaso_inventario: 'Traspaso',
     '2pc_traspaso': 'Traspaso 2PC',
     ajuste_optimista: 'Ajuste optimista',
-    checkpoint: 'Punto de verificación'
+    punto_verificacion: 'Punto de verificación'
 };
 
 const COORDINATOR = {
