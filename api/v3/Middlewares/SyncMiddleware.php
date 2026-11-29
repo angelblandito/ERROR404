@@ -31,9 +31,13 @@ final class SyncMiddleware extends Middleware
      * Routes whose writes never touch the fragmented or mirrored tables: sessions,
      * login attempts, pending signups and passwords. The manual sync and the manual
      * copy already do that work themselves, and a checkpoint changes no store data.
+     * The simulators change nothing; the optimistic adjustment and the 2PC write
+     * the fragments themselves, as participants of their own protocol.
      */
     private const SKIP = [
         '/distributed/sync', '/mirror/sync', '/distributed/checkpoint',
+        '/distributed/serializability', '/distributed/timestamps', '/distributed/occ',
+        '/distributed/2pc/transfer', '/distributed/2pc/recover',
         '/auth/login', '/auth/logout', '/auth/register', '/auth/forgot', '/auth/reset', '/me/password',
     ];
 

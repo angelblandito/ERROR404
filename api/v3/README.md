@@ -181,8 +181,10 @@ se usan solo desde las rutas de la tienda.
 `/admin/emails`, `/admin/market`, `/admin/audit`, `/admin/analytics`,
 `/admin/analytics/online`, `/nodes`, `/distributed/inventory`, `/distributed/orders`,
 `/distributed/customers`, `/distributed/fragments`, `/replication/status`,
-`/distributed/sync`, `/mirror/sync`, `/distributed/transfer`, `/distributed/transactions`
-y `/distributed/checkpoint`.
+`/distributed/sync`, `/mirror/sync`, `/distributed/transfer`, `/distributed/transactions`,
+`/distributed/checkpoint`, `/distributed/2pc/transfer`, `/distributed/2pc/pending`,
+`/distributed/2pc/recover`, `/distributed/serializability`, `/distributed/timestamps`,
+`/distributed/wait-for`, `/distributed/occ` (GET y POST) y `/distributed/quorum`.
 
 Cada cambio del panel queda en `audit_log`.
 
@@ -285,6 +287,17 @@ interbloqueo y confirmación en tres bases), el punto de verificación global y 
 práctica de la unidad (ACID, 2PL, interbloqueo, 2PC, replicación y checkpoints) para SSMS.
 La API reintenta la compra hasta 3 veces si SQL Server la elige como víctima de un
 interbloqueo (`Database::retryOnDeadlock`).
+
+`15_transacciones_avanzadas.sql` completa la unidad: prueba de serialización con el grafo de
+precedencias (`dist.sp_probar_serializacion`), control por estampas de tiempo con la regla de
+Thomas (`dist.sp_simular_estampas`), control optimista sobre el inventario (`dist.sp_occ_leer` y
+`dist.sp_occ_ajustar`), Wait-Die y Wound-Wait (`dist.fn_prevencion_interbloqueo`), detección de
+ciclos en el grafo de espera global (`dist.sp_detectar_ciclos`), confirmación en dos fases
+explícita con bitácora del coordinador y de cada participante (`dist.sp_2pc_traspasar`,
+`dist.sp_2pc_pendientes` y `dist.sp_2pc_recuperar`) y quórum (`dist.vw_quorum`).
+`16_practica_transacciones_2.sql` es la segunda parte de la práctica: anomalías por nivel de
+aislamiento, serialización, estampas, control optimista, interbloqueo distribuido, las fallas
+del 2PC y el quórum. Servicios: `ConcurrencyService` y `TwoPhaseCommitService`.
 
 ### Correo real
 

@@ -339,6 +339,15 @@ La versión en Azure (sección 5) también se abre desde el celular, en modo con
 | POST | `/distributed/transfer` | Traspaso de existencias entre sucursales en una transacción distribuida (`dist.sp_traspasar_inventario`): body `{id_variant, from_store, to_store, quantity}` |
 | GET | `/distributed/transactions` | Bitácora de transacciones con su estado, último punto de verificación global y grafo de espera |
 | POST | `/distributed/checkpoint` | Punto de verificación global en todos los nodos (`dist.sp_punto_verificacion_global`) |
+| POST | `/distributed/2pc/transfer` | Traspaso con confirmación en dos fases explícita (`dist.sp_2pc_traspasar`): body `{id_variant, from_store, to_store, quantity, failure?}`; `failure` simula `participante_sin_respuesta`, `participante_vota_abort`, `participante_en_ready`, `coordinador_antes_de_decidir` o `coordinador_tras_commit` |
+| GET | `/distributed/2pc/pending` | Lo que quedó preparado (READY) sin terminar en cada nodo, con la decisión del coordinador (equivale a XA RECOVER) |
+| POST | `/distributed/2pc/recover` | Recuperación del coordinador: aborto presunto si no había decisión, reenvío de COMMIT o ABORT si faltaban ACK |
+| POST | `/distributed/serializability` | Grafo de precedencias de una historia y si es serializable: body `{history: "R1(x) R2(y) W1(y) W2(x)"}` |
+| POST | `/distributed/timestamps` | Control por estampas de tiempo (RT/WT) sobre una historia: body `{history, thomas_rule}` |
+| GET | `/distributed/wait-for?edges=T1>T2,T2>T1` | Ciclos del grafo de espera: esperas locales más los arcos que reporten otros nodos |
+| GET | `/distributed/occ?id_store=1&id_variant=15` | Control optimista, fase de lectura: existencias y su versión |
+| POST | `/distributed/occ` | Control optimista, validación y escritura: body `{id_store, id_variant, stock, version}`; si otro cambió el dato, 409 |
+| GET | `/distributed/quorum` | Nodos en línea, quórum (mayoría) y estado Primary / non-Primary |
 | GET | `/season_theme` | Temporadas y campañas con su paleta de colores |
 | GET | `/season_theme/current?date=AAAA-MM-DD` | Temporada vigente para esa fecha (campaña > estación) |
 | GET | `/store/catalog` | Catálogo con variantes, existencias por tienda, calificación, unidades vendidas y precio de outlet (`outlet_percent`, `sale_price`) |

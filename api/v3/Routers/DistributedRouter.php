@@ -9,7 +9,8 @@ use Apicore\Core\Router;
 
 /**
  * Routes: distributed database: nodes, fragments, replication, sync, the Azure mirror and the
- * distributed transactions (transfer, transaction log, global checkpoint). Administrador only.
+ * distributed transactions (transfer, transaction log, global checkpoint, explicit 2PC with
+ * recovery, serializability, timestamps, optimistic control, wait-for graph, quorum). Administrador only.
  * Layer: routers. It only registers routes; the logic lives in DistributedController and the services.
  */
 final class DistributedRouter
@@ -75,6 +76,60 @@ final class DistributedRouter
             '/distributed/checkpoint',
             DistributedController::class,
             static fn (DistributedController $c, array $p, string $body): Response => Response::ok($c->checkpoint(), headers: $c->responseHeaders),
+        );
+        $router->addRoute(
+            'POST',
+            '/distributed/serializability',
+            DistributedController::class,
+            static fn (DistributedController $c, array $p, string $body): Response => Response::ok($c->serializability($body), headers: $c->responseHeaders),
+        );
+        $router->addRoute(
+            'POST',
+            '/distributed/timestamps',
+            DistributedController::class,
+            static fn (DistributedController $c, array $p, string $body): Response => Response::ok($c->timestamps($body), headers: $c->responseHeaders),
+        );
+        $router->addRoute(
+            'GET',
+            '/distributed/wait-for',
+            DistributedController::class,
+            static fn (DistributedController $c, array $p, string $body): Response => Response::ok($c->waitFor(), headers: $c->responseHeaders),
+        );
+        $router->addRoute(
+            'GET',
+            '/distributed/occ',
+            DistributedController::class,
+            static fn (DistributedController $c, array $p, string $body): Response => Response::ok($c->occRead(), headers: $c->responseHeaders),
+        );
+        $router->addRoute(
+            'POST',
+            '/distributed/occ',
+            DistributedController::class,
+            static fn (DistributedController $c, array $p, string $body): Response => Response::ok($c->occAdjust($body), headers: $c->responseHeaders),
+        );
+        $router->addRoute(
+            'GET',
+            '/distributed/quorum',
+            DistributedController::class,
+            static fn (DistributedController $c, array $p, string $body): Response => Response::ok($c->quorum(), headers: $c->responseHeaders),
+        );
+        $router->addRoute(
+            'POST',
+            '/distributed/2pc/transfer',
+            DistributedController::class,
+            static fn (DistributedController $c, array $p, string $body): Response => Response::ok($c->twoPhaseTransfer($body), headers: $c->responseHeaders),
+        );
+        $router->addRoute(
+            'GET',
+            '/distributed/2pc/pending',
+            DistributedController::class,
+            static fn (DistributedController $c, array $p, string $body): Response => Response::ok($c->twoPhasePending(), headers: $c->responseHeaders),
+        );
+        $router->addRoute(
+            'POST',
+            '/distributed/2pc/recover',
+            DistributedController::class,
+            static fn (DistributedController $c, array $p, string $body): Response => Response::ok($c->twoPhaseRecover(), headers: $c->responseHeaders),
         );
         $router->addRoute(
             'POST',
