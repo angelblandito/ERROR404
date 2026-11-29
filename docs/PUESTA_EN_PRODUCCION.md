@@ -23,7 +23,7 @@ Avisar a Michelle y Angel que actualicen con `git checkout main` y `git pull`.
 En **SQL Server de la laptop** (PowerShell en `C:\xampp\htdocs\ERROR404\API_JAM\distribuida`):
 
 ```powershell
-foreach ($s in '08_catalogo_temporadas','09_tokens_y_accesos','10_catalogo_ampliado','11_registro_y_prioritario','12_usuarios_de_prueba','13_manejo_transacciones','15_transacciones_avanzadas') {
+foreach ($s in '08_catalogo_temporadas','09_tokens_y_accesos','10_catalogo_ampliado','11_registro_y_prioritario','12_usuarios_de_prueba','13_manejo_transacciones','15_transacciones_avanzadas','17_idempotencia') {
     sqlcmd -S localhost -E -C -I -f 65001 -b -i "$s.sql"
 }
 ```
@@ -45,7 +45,7 @@ Escritorio remoto a `jam-vm-cl`, PowerShell como administrador.
 
 2. **Base de datos** (en `API_JAM\distribuida`):
    ```powershell
-   foreach ($s in '08_catalogo_temporadas','09_tokens_y_accesos','10_catalogo_ampliado','11_registro_y_prioritario','12_usuarios_de_prueba','13_manejo_transacciones','15_transacciones_avanzadas') {
+   foreach ($s in '08_catalogo_temporadas','09_tokens_y_accesos','10_catalogo_ampliado','11_registro_y_prioritario','12_usuarios_de_prueba','13_manejo_transacciones','15_transacciones_avanzadas','17_idempotencia') {
        sqlcmd -S localhost -E -C -I -f 65001 -b -i "$s.sql"
    }
    ```
@@ -101,9 +101,9 @@ Marcar cada punto en la dirección de Traffic Manager.
 | 3 | **Crear cuenta** con un correo real | Aviso *Revisa tu correo*; todavía no hay sesión |
 | 4 | Abrir el enlace del correo (o desde **Administración → Correos**) | *¡Listo!*, sesión iniciada como Estándar |
 | 5 | Abrir el mismo enlace otra vez | *No pudimos confirmar tu correo* (sirve una sola vez) |
-| 6 | Entrar con `prueba.estandar@jamsport.mx` / `JamEstandar2026` → **Clientes Prioritarios** | Avance: $5,350 de $50,000 y 120 días; sin botón para subir |
-| 7 | Entrar con `prueba.listo@jamsport.mx` / `JamListo2026` → **Subir a Prioritario** | *¡Ya eres cliente Prioritario!* y correo de ascenso en Administración → Correos |
-| 8 | Entrar con `prueba.prioritario@jamsport.mx` / `JamPrioritario2026` | Precios con 12 % de descuento, envío gratis y acceso al comparador de mercado |
+| 6 | Entrar con `prueba.estandar@jamsport.mx` / la de `PRUEBA_PASSWORD` (tu .env) → **Clientes Prioritarios** | Avance: $5,350 de $50,000 y 120 días; sin botón para subir |
+| 7 | Entrar con `prueba.listo@jamsport.mx` / la de `PRUEBA_PASSWORD` → **Subir a Prioritario** | *¡Ya eres cliente Prioritario!* y correo de ascenso en Administración → Correos |
+| 8 | Entrar con `prueba.prioritario@jamsport.mx` / la de `PRUEBA_PASSWORD` | Precios con 12 % de descuento, envío gratis y acceso al comparador de mercado |
 | 9 | **Soporte** → marcar *Es urgente* → Enviar | Ticket *URGENTE* con respuesta en menos de 1 hora |
 | 10 | **Contacto y emergencias** desde el celular | Los botones llaman (911, línea urgente, sucursales), abren WhatsApp y el correo |
 | 11 | Comprar un producto con la cuenta Estándar | Pedido en **Mis pedidos** y en Administración → Pedidos |

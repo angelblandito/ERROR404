@@ -6,6 +6,7 @@ namespace Apicore\Core;
 use Apicore\Middlewares\AuthMiddleware;
 use Apicore\Middlewares\CorsMiddleware;
 use Apicore\Middlewares\ErrorMiddleware;
+use Apicore\Middlewares\IdempotencyMiddleware;
 use Apicore\Middlewares\LoggingMiddleware;
 use Apicore\Middlewares\Pipeline;
 use Apicore\Middlewares\RateLimitMiddleware;
@@ -50,6 +51,7 @@ final class Application
                 new RateLimitMiddleware(),
                 new SyncMiddleware(),
                 new AuthMiddleware($this->router, $authenticator),
+                new IdempotencyMiddleware(),
             ],
             fn (Request $request): Response => $this->dispatch($request),
         );

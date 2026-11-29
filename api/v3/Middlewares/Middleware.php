@@ -12,7 +12,7 @@ use Closure;
  *
  * Layer: middlewares (cross-cutting). A middleware wraps the next handler, so
  * the pipeline is read outermost to innermost: cors -> security -> error ->
- * logging -> rate limit -> sync -> auth -> endpoint (see Core\Application).
+ * logging -> rate limit -> sync -> auth -> idempotency -> endpoint (see Core\Application).
  * Every middleware and the endpoint share one signature:
  *
  *     handler(Request): Response

@@ -1,5 +1,5 @@
 /* Pago: entrega, método de pago y confirmación del pedido. */
-import { api } from '../api.js';
+import { api, newIdempotencyKey } from '../api.js';
 import { $, clone, field, fill, show, slot, money, toast, emptyState, setTitle } from '../ui.js';
 import { productArt } from '../illustrations.js';
 import { account, activePromotions, cartDiscountable, cartHasOutlet, cartLines, cartSubtotal, clearCart, loadCatalog, orderTotals, physicalStores, state, stockAt } from '../store.js';
@@ -274,6 +274,10 @@ export async function renderCheckout(page) {
         refresh();
     });
 
+    /* Idempotency-Key del pedido: se conserva si se cae la conexión (el reintento no cobra dos veces)
+       y se cambia cuando cambia el pedido o la tienda ya respondió con un error */
+    let orderKey = null;
+    let orderKeyBody = null;
     $('[data-action="place-order"]', checkout).addEventListener('click', async function () {
         const isShipping = delivery() === 'shipping';
         const gift = giftChoice();
@@ -313,23 +317,27 @@ export async function renderCheckout(page) {
         button.disabled = true;
         button.textContent = 'Procesando…';
         try {
-            const order = await api('/orders/checkout', {
-                method: 'POST',
-                body: {
-                    id_store: fulfillingStore(),
-                    delivery_type: delivery(),
-                    payment_method: form.payment.value,
-                    promotion_code: coupon ? coupon.code : null,
-                    notes: 'Pedido de la tienda en línea',
-                    address: isShipping ? {
-                        street: form.street.value, ext_number: form.ext_number.value, int_number: form.int_number.value,
-                        neighborhood: form.neighborhood.value, city: form.city.value, id_state: Number(form.id_state.value),
-                        zip_code: form.zip_code.value.trim(), reference: form.reference.value
-                    } : null,
-                    items: lines.map(function (l) { return { id_variant: l.id_variant, quantity: l.quantity }; }),
-                    gift: gift
-                }
-            });
+            const orderBody = {
+                id_store: fulfillingStore(),
+                delivery_type: delivery(),
+                payment_method: form.payment.value,
+                promotion_code: coupon ? coupon.code : null,
+                notes: 'Pedido de la tienda en línea',
+                address: isShipping ? {
+                    street: form.street.value, ext_number: form.ext_number.value, int_number: form.int_number.value,
+                    neighborhood: form.neighborhood.value, city: form.city.value, id_state: Number(form.id_state.value),
+                    zip_code: form.zip_code.value.trim(), reference: form.reference.value
+                } : null,
+                items: lines.map(function (l) { return { id_variant: l.id_variant, quantity: l.quantity }; }),
+                gift: gift
+            };
+            const bodyText = JSON.stringify(orderBody);
+            if (orderKey === null || orderKeyBody !== bodyText) {
+                orderKey = newIdempotencyKey();
+                orderKeyBody = bodyText;
+            }
+            const order = await api('/orders/checkout', { method: 'POST', body: orderBody, idempotencyKey: orderKey });
+            orderKey = null;
             try {
                 sessionStorage.setItem('jam_last_order', JSON.stringify(Object.assign({}, order, {
                     payment_method: form.payment.value,
@@ -346,6 +354,9 @@ export async function renderCheckout(page) {
             loadCatalog(true).catch(function () {});
             window.location.hash = '#/pedido/' + order.id_order;
         } catch (err) {
+            if (err.status !== 0) {
+                orderKey = null; /* la tienda respondió: el siguiente intento es un pedido nuevo */
+            }
             toast(err.message, { error: true });
             button.disabled = false;
             button.textContent = 'Confirmar pedido';

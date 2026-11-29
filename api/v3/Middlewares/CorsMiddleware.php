@@ -18,8 +18,8 @@ use Closure;
 final class CorsMiddleware extends Middleware
 {
     private const ALLOWED_METHODS = 'GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS';
-    private const ALLOWED_HEADERS = 'Authorization, Content-Type, If-None-Match';
-    private const EXPOSED_HEADERS = 'ETag, Location, X-Total-Count';
+    private const ALLOWED_HEADERS = 'Authorization, Content-Type, If-None-Match, Idempotency-Key';
+    private const EXPOSED_HEADERS = 'ETag, Location, X-Total-Count, Idempotent-Replayed';
     private const MAX_AGE_SECONDS = '600';
 
     public function __construct(private ?string $allowOrigin = null)

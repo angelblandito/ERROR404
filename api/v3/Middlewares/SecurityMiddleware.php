@@ -41,6 +41,8 @@ final class SecurityMiddleware extends Middleware
             'Referrer-Policy' => 'no-referrer',
             'X-Frame-Options' => 'DENY',
             'Cache-Control' => 'no-store',
+            // The API only answers JSON: nothing in a response may load or run
+            'Content-Security-Policy' => "default-src 'none'; frame-ancestors 'none'",
         ];
         if ($secure) {
             $response->headers['Strict-Transport-Security'] = 'max-age=31536000';

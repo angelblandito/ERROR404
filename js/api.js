@@ -31,11 +31,23 @@ export class ApiError extends Error {
     }
 }
 
+/** Clave nueva para Idempotency-Key (se reutiliza solo al reintentar la misma petición). */
+export function newIdempotencyKey() {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        return window.crypto.randomUUID();
+    }
+    return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+}
+
 export async function api(path, options = {}) {
     const init = { method: options.method || 'GET', headers: {} };
     if (options.body !== undefined) {
         init.headers['Content-Type'] = 'application/json';
         init.body = JSON.stringify(options.body);
+    }
+    if (options.idempotencyKey) {
+        /* La misma clave en un reintento devuelve la respuesta guardada (no cobra dos veces) */
+        init.headers['Idempotency-Key'] = options.idempotencyKey;
     }
     const token = getToken();
     if (token) {

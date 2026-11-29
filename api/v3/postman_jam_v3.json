@@ -732,7 +732,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"email\": \"prueba.estandar@jamsport.mx\",\n    \"password\": \"JamEstandar2026\"\n}"
+              "raw": "{\n    \"email\": \"prueba.estandar@jamsport.mx\",\n    \"password\": \"{{PRUEBA_PASSWORD}}\"\n}"
             }
           },
           "event": [
@@ -1125,7 +1125,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"current_password\": \"JamEstandar2026\",\n  \"new_password\": \"JamEstandar2027\"\n}"
+              "raw": "{\n  \"current_password\": \"{{PRUEBA_PASSWORD}}\",\n  \"new_password\": \"{{PRUEBA_PASSWORD_NUEVA}}\"\n}"
             }
           }
         },

@@ -9,9 +9,9 @@
 
      Tipo          Correo                          Contraseña
      ------------  ------------------------------  ------------------
-     Estándar      prueba.estandar@jamsport.mx     JamEstandar2026
-     Prioritario   prueba.prioritario@jamsport.mx  JamPrioritario2026
-     Estándar *    prueba.listo@jamsport.mx        JamListo2026
+     Estándar      prueba.estandar@jamsport.mx     la de PRUEBA_PASSWORD (tu .env)
+     Prioritario   prueba.prioritario@jamsport.mx  la de PRUEBA_PASSWORD (tu .env)
+     Estándar *    prueba.listo@jamsport.mx        la de PRUEBA_PASSWORD (tu .env)
 
      * Cuenta Estándar que YA cumple los requisitos (más de un año y más
        de $50,000 en compras): sirve para probar el botón "Subir a
