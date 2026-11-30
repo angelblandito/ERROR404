@@ -28,7 +28,7 @@ foreach ($s in '08_catalogo_temporadas','09_tokens_y_accesos','10_catalogo_ampli
 }
 ```
 
-Cada script termina con una consulta de resultado: el 10 muestra 20 productos nuevos por categoría y el 12 las tres cuentas de prueba. Abrir `http://localhost/ERROR404/` con **Ctrl+F5**.
+Cada script termina con una consulta de resultado: el 10 muestra 20 productos nuevos por categoría y el 12 las tres cuentas de prueba. Abrir `http://localhost/ERROR404/frontend/` con **Ctrl+F5**.
 
 ## Paso 3. Actualizar la VM principal a la API v3
 
@@ -60,7 +60,7 @@ Escritorio remoto a `jam-vm-cl`, PowerShell como administrador.
    Cambiar en `.env`:
    ```
    JWT_SECRET=<el resultado del comando anterior>
-   JAM_STORE_URL=https://jam-sport-jp31.trafficmanager.net/ERROR404/
+   JAM_STORE_URL=https://jam-sport-jp31.trafficmanager.net/ERROR404/frontend/
    REQUIRE_HTTPS=1
    TRUST_PROXY=1
    ```
@@ -128,7 +128,7 @@ Para que una cuenta de prueba vuelva a su estado inicial (por ejemplo, para repe
   | Sin token: `GET /me/priority` | 401 |
   | Más de 300 peticiones en un minuto desde una IP | 429 |
 
-- **Pruebas automáticas**: `C:\xampp\php\php.exe api\v3\tests\run.php` → 107 pruebas, `OK`.
+- **Pruebas automáticas**: `C:\xampp\php\php.exe api\v3\tests\run.php` → 137 pruebas, `OK`.
 
 ## Si algo falla
 

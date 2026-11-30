@@ -38,7 +38,7 @@ $Global, $Propio {
         max_size 10MB
     }
     header -Server
-    redir / /ERROR404/
+   redir / /ERROR404/frontend/
     reverse_proxy localhost:8080
 }
 "@

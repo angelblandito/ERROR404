@@ -5,8 +5,8 @@ El proyecto cubre los cuatro puntos del pizarrón:
 
 | # | Punto | Dónde está |
 |---|-------|------------|
-| 1 | UX/UI con media queries y menú de 4 opciones | `index.html`, `index.css` |
-| 2 | Front End | `js/` (`app.js` y `views/`), `config.js` |
+| 1 | UX/UI con media queries y menú de 4 opciones | `frontend/index.html`, `frontend/index.css` |
+| 2 | Front End | `frontend/js/` (`app.js` y `views/`), `frontend/config.js` |
 | 3 | Back End (API) | `api/v3/` |
 | 4 | DB Manager: fragmentación vertical, fragmentación horizontal, replicación y espejo | `API_JAM/distribuida/` |
 
@@ -154,7 +154,7 @@ La página usa **`api/v3`**, la API con la estructura del profe (`Controllers`, 
 
 ### 2.5 Tienda en línea
 
-Abrir `http://localhost/ERROR404/`.
+Abrir `http://localhost/ERROR404/frontend/`.
 
 | Sección | Qué incluye |
 |---------|-------------|
@@ -183,7 +183,7 @@ Cada temporada también tiene una animación de fondo, guardada en la columna `s
 
 Las partículas se apartan del cursor (o del dedo en el celular) y el viento cambia de dirección al hacer scroll. La animación no recibe clics, se pausa cuando la pestaña no está visible y se puede apagar con **Animación de temporada** en el pie de página; si el sistema tiene activado "reducir movimiento", empieza apagada.
 
-Para la presentación se puede abrir una temporada directamente: `http://localhost/ERROR404/?temporada=winter`.
+Para la presentación se puede abrir una temporada directamente: `http://localhost/ERROR404/frontend/?temporada=winter`.
 
 ### 2.6 Tipos de usuario
 
@@ -311,13 +311,13 @@ Cómo se mide (`js/analytics.js` y `models/analytics.php`):
 
 1. En la computadora, abrir `cmd` y ejecutar `ipconfig`. Anotar la **Dirección IPv4** del adaptador Wi-Fi (p. ej. `192.168.1.70`).
 2. Si Windows pregunta si permite a Apache HTTP Server comunicarse en redes privadas, aceptar. Si no aparece: *Firewall de Windows → Permitir una aplicación* → `C:\xampp\apache\bin\httpd.exe` en redes **privadas**.
-3. En el celular abrir `http://192.168.1.70/ERROR404/`.
+3. En el celular abrir `http://192.168.1.70/ERROR404/frontend/`.
 
 **Desde cualquier lugar (internet) para la presentación**
 
 1. Instalar Cloudflare Tunnel: `winget install Cloudflare.cloudflared`.
 2. Con Apache encendido, ejecutar `cloudflared tunnel --url http://localhost:80`.
-3. Copiar la dirección `https://<algo>.trycloudflare.com` que aparece y abrir `https://<algo>.trycloudflare.com/ERROR404/` en cualquier celular.
+3. Copiar la dirección `https://<algo>.trycloudflare.com` que aparece y abrir `https://<algo>.trycloudflare.com/ERROR404/frontend/` en cualquier celular.
 4. Cerrar la ventana al terminar: la dirección deja de funcionar. Mientras está abierta, cualquiera con el enlace entra a la tienda; la administración y el panel distribuido piden una cuenta de Administrador.
 
 La versión en Azure (sección 5) también se abre desde el celular, en modo consulta.
@@ -516,7 +516,7 @@ foreach ($s in "jam-sql-principal-$SUF","jam-sql-espejo-$SUF") {
    sqlcmd -S localhost -E -C -I -f 65001 -b -i db_jam.sql
    ```
    Orden: `db_jam.sql`, `01`, `02`, login `jam_api`, `06`, `07`, `05` (validación), `08`, `09`, `10`, `11` y `12` (usuarios de prueba).
-6. En `api\v3\.env` (copia de `.env.example`): `JAM_LOCAL_SERVER=localhost`, el usuario `jam_api` con su contraseña, los datos `JAM_CLOUD_*`, una `JWT_SECRET` propia, `REQUIRE_HTTPS=1`, `TRUST_PROXY=1` (Caddy va delante; sin esto todos los clientes parecen la misma IP) y `JAM_STORE_URL=https://jam-sport-jp31.trafficmanager.net/ERROR404/` (los enlaces de los correos). Apache como servicio: `httpd.exe -k install` y `Start-Service Apache2.4`. Comprobar `http://localhost:8080/ERROR404/api/v3/health`.
+6. En `api\v3\.env` (copia de `.env.example`): `JAM_LOCAL_SERVER=localhost`, el usuario `jam_api` con su contraseña, los datos `JAM_CLOUD_*`, una `JWT_SECRET` propia, `REQUIRE_HTTPS=1`, `TRUST_PROXY=1` (Caddy va delante; sin esto todos los clientes parecen la misma IP) y `JAM_STORE_URL=https://jam-sport-jp31.trafficmanager.net/ERROR404/frontend/` (los enlaces de los correos). Apache como servicio: `httpd.exe -k install` y `Start-Service Apache2.4`. Comprobar `http://localhost:8080/ERROR404/api/v3/health`.
 
 Solo una instalación debe copiar a `JAM_cloud` (la máquina virtual): en la laptop se deja vacío `JAM_CLOUD_PASSWORD` para no mezclar pedidos de dos bases distintas en el espejo.
 
@@ -530,7 +530,7 @@ Caddy recibe el tráfico en los puertos 80 y 443, obtiene un certificado gratuit
 
    ```
    jam-sport-<sufijo>.<región>.cloudapp.azure.com {
-       redir / /ERROR404/
+       redir / /ERROR404/frontend/
        reverse_proxy localhost:8080
    }
    ```
