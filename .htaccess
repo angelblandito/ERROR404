@@ -1,3 +1,6 @@
 # Archivos internos que no se publican: repositorio, scripts SQL y documentación
 RedirectMatch 404 "(?i)^.*/(\.git|\.vscode|API_JAM|docs)(/.*)?$"
 RedirectMatch 404 "(?i)^.*/(LICENSE|README\.md|\.gitignore)$"
+
+# La tienda está en frontend/: /ERROR404/ lleva ahí en lugar de mostrar la carpeta
+RedirectMatch 302 "^(.*/ERROR404)/?$" "$1/frontend/"
