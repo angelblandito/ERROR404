@@ -83,7 +83,7 @@ La API tiene unas 98 rutas, organizadas en routers dentro de `Routers/`. Las pri
 
 Las rutas CRUD de cada tabla se generan con `build.php` y tienen la misma forma: listar, leer, crear, actualizar y borrar.
 
-La lista completa de rutas, con sus métodos y accesos, está en `postman_jam_v3.json` y en la referencia detallada de abajo.
+La lista completa de rutas, con sus métodos y accesos, está en la referencia detallada de abajo.
 
 ## Roles
 
@@ -173,6 +173,3 @@ Debe terminar con `OK` y 137 tests. Las pruebas no necesitan SQL Server: la idem
 
 Por defecto, la API solo acepta peticiones del mismo origen, porque la página y la API se sirven juntas. Si la página vive en otro origen, define `CORS_ALLOW_ORIGIN` en el `.env` con esa dirección.
 
-## Colecciones de cliente
-
-`postman_jam_v3.json` es la colección de Postman. Las contraseñas están como variables (`{{PRUEBA_PASSWORD}}`): defínelas en tu entorno de Postman, no en el archivo.

@@ -115,7 +115,9 @@ Para que una cuenta de prueba vuelva a su estado inicial (por ejemplo, para repe
 
 ## Pruebas que puede hacer el profe
 
-- **Postman**: importar `api/v3/postman_jam_v3.json` y cambiar `base_url` a `https://jam-sport-jp31.trafficmanager.net/ERROR404/api/v3`. `POST /auth/login` guarda el token solo.
+- **Navegador**: abrir `https://jam-sport-jp31.trafficmanager.net/ERROR404/api/v3/health` (debe responder `{"status":"ok"}`) y `.../api/v3/store/catalog` (lista de productos). Para las rutas con sesión, iniciar sesión en la tienda y revisar la pestaña Network (F12).
+
+
 - **Seguridad** (con el token de una cuenta Estándar):
 
   | Petición | Respuesta |
