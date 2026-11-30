@@ -97,11 +97,11 @@ DECLARE @cuentas TABLE (
 
 INSERT INTO @cuentas VALUES
 ('prueba.estandar@jamsport.mx',    N'Sofía',    N'Ramírez', '6649990001', '2001-05-14', 'F', @estandar,    120,
- '$2y$10$IX/f94oewIo9YX6Er9BofeKycSDqsiGksSHtS7M4NXCthSc4n9mXq'),
+ '$2y$10$iuEccjk9i8uzPU9akV76yudgoXddatcycr9sgkdOp2rACKcQ9SrQu'),
 ('prueba.prioritario@jamsport.mx', N'Carlos',   N'Mendoza', '6649990002', '1987-09-02', 'M', @prioritario, 730,
- '$2y$10$kcUiw/DDqzjlnEdbnCVhtuLvrYKJjdHYY41LSN2DRrVHphdM98emi'),
+ '$2y$10$jY2ZrBH8um5uq69NxMGeOeL6lgM0bevoeMm.ajfpZ770Wnjncl/5i'),
 ('prueba.listo@jamsport.mx',       N'Valeria',  N'Torres',  '6649990003', '1994-02-21', 'F', @estandar,    425,
- '$2y$10$TuajWUw.VHamOvs8wAw8.eZ66rf.je1WGpOwaF8B7PRaG9iU/dq5i');
+ '$2y$10$e/84ptIPYr6.tEL8EAVZZ.Y82nJg8BmiSk3z9M794WrNTt5CAkVb6');
 
 INSERT INTO dbo.customer (id_loyalty_level, id_account_tier, id_store, id_address, first_name, last_name_paternal,
                           last_name_maternal, birth_date, sex, phone, email, accepts_marketing, customer_since, source_node)
